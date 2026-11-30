@@ -33,9 +33,9 @@ pipeline {
         }
 
         stage('Apply') {
-            when {
-                branch 'main'
-            }
+            // when {
+            //     branch 'main'
+            // }
             steps {
                 // Optional: uncomment the next line if you want a manual "Approve?" button in Jenkins UI!
                 // input message: 'Apply this Terraform plan to AWS?', ok: 'Apply'
