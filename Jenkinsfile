@@ -1,0 +1,51 @@
+pipeline {
+    agent any
+
+    options {
+        // Never allow two commits to run Terraform at the same time
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        // Authenticates Terraform CLI to app.eu.terraform.io in memory
+        TF_TOKEN_app_eu_terraform_io = credentials('hcp-terraform-token')
+        AWS_ACCESS_KEY_ID            = credentials('aws-access-key-id')
+        AWS_SECRET_ACCESS_KEY        = credentials('aws-secret-access-key')
+        TF_IN_AUTOMATION             = 'true'
+    }
+
+    stages {
+        stage('Init & Validate') {
+            steps {
+                sh 'terraform init -input=false'
+                sh 'terraform validate -no-color'
+            }
+        }
+
+        stage('Plan') {
+            steps {
+                // Save the exact plan to a file so Apply uses this exact plan
+                sh 'terraform plan -no-color -input=false -out=tfplan'
+            }
+        }
+
+        stage('Apply') {
+            when {
+                branch 'main'
+            }
+            steps {
+                // Optional: uncomment the next line if you want a manual "Approve?" button in Jenkins UI!
+                // input message: 'Apply this Terraform plan to AWS?', ok: 'Apply'
+
+                sh 'terraform apply -no-color -input=false tfplan'
+            }
+        }
+    }
+
+    post {
+        always {
+            // Clean up the saved plan file from the Jenkins workspace
+            sh 'rm -f tfplan'
+        }
+    }
+}
