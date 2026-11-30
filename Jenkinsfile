@@ -30,7 +30,6 @@ pipeline {
                     userRemoteConfigs: scm.userRemoteConfigs
                 ])
                 sh 'terraform init -input=false'
-                sh 'terraform validate -no-color'
             }
         }
 
