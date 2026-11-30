@@ -1,4 +1,16 @@
-
+# Local Terraform cache & state
 .terraform/
 *.tfstate
 *.tfstate.*
+crash.log
+
+# Local variable values (keep the .example template!)
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+
+# Local environment secrets (keep the .example template!)
+.env
+.env.*
+!.env.example
+.envrc
