@@ -21,8 +21,14 @@ pipeline {
     }
 
     stages {
-        stage('Init & Validate') {
+        stage('Checkout & Init') {
             steps {
+                checkout([
+                    $class: 'GitSCM',
+                    branches: scm.branches,
+                    extensions: [[$class: 'CloneOption', depth: 1, noTags: true, shallow: true]],
+                    userRemoteConfigs: scm.userRemoteConfigs
+                ])
                 sh 'terraform init -input=false'
                 sh 'terraform validate -no-color'
             }
