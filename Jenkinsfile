@@ -35,19 +35,13 @@ pipeline {
 
         stage('Plan') {
             steps {
-                // Save the exact plan to a file so Apply uses this exact plan
+                // Validate configuration & Save the exact plan to a file so Apply uses this exact plan
                 sh 'terraform plan -no-color -input=false -out=tfplan'
             }
         }
 
         stage('Apply') {
-            // when {
-            //     branch 'main'
-            // }
             steps {
-                // Optional: uncomment the next line if you want a manual "Approve?" button in Jenkins UI!
-                // input message: 'Apply this Terraform plan to AWS?', ok: 'Apply'
-
                 sh 'terraform apply -no-color -input=false tfplan'
             }
         }
