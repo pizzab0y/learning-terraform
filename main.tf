@@ -19,6 +19,6 @@ resource "aws_instance" "web" {
   instance_type = "t3.nano"
 
   tags = {
-    Name = "Hello_World"
+    Name = "Hello_World!"
   }
 }
