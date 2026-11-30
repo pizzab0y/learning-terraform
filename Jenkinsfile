@@ -1,13 +1,16 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'hashicorp/terraform:1.17'
+            args '--entrypoint="" -e HOME=/tmp'
+        }
+    }
 
     options {
-        // Never allow two commits to run Terraform at the same time
         disableConcurrentBuilds()
     }
 
     environment {
-        // Authenticates Terraform CLI to app.eu.terraform.io in memory
         TF_TOKEN_app_eu_terraform_io = credentials('hcp-terraform-token')
         AWS_ACCESS_KEY_ID            = credentials('aws-access-key-id')
         AWS_SECRET_ACCESS_KEY        = credentials('aws-secret-access-key')
