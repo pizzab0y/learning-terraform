@@ -12,10 +12,12 @@ pipeline {
     }
 
     environment {
-        TF_TOKEN_app_eu_terraform_io = credentials('hcp-terraform-token')
-        AWS_ACCESS_KEY_ID            = credentials('aws-access-key-id')
-        AWS_SECRET_ACCESS_KEY        = credentials('aws-secret-access-key')
-        TF_IN_AUTOMATION             = 'true'
+        TF_TOKEN_app_eu_terraform_io                   = credentials('hcp-terraform-token')
+        AWS_ACCESS_KEY_ID                              = credentials('aws-access-key-id')
+        AWS_SECRET_ACCESS_KEY                          = credentials('aws-secret-access-key')
+        TF_IN_AUTOMATION                               = 'true'
+        TF_PLUGIN_CACHE_DIR                            = '/tmp/plugin-cache'
+        TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE = 'true'
     }
 
     stages {
