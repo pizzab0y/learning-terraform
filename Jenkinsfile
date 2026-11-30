@@ -2,7 +2,7 @@ pipeline {
     agent {
         docker {
             image 'hashicorp/terraform:1.17'
-            args '--entrypoint="" -e HOME=/tmp'
+            args '--entrypoint="" -e HOME=/tmp -v /var/cache/terraform/plugin-cache:/tmp/plugin-cache'
         }
     }
 
